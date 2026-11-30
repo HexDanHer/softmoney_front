@@ -12,9 +12,27 @@ export type Page<T> = {
 
 export const API_PAGE_SIZE = 20;
 
-export const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? "https://softmoney-backend.onrender.com"
-).replace(/\/$/, "");
+const LOCAL_API_URL = "http://127.0.0.1:8000/api";
+const PROD_API_URL = "https://softmoney-backend.onrender.com/api";
+
+function resolveApiUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (envUrl) {
+    const clean = envUrl.replace(/\/$/, "");
+    return clean.endsWith("/api") ? clean : `${clean}/api`;
+  }
+
+  if (typeof window !== "undefined") {
+    const isLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    return isLocalhost ? LOCAL_API_URL : PROD_API_URL;
+  }
+
+  return process.env.NODE_ENV === "production" ? PROD_API_URL : LOCAL_API_URL;
+}
+
+export const API_URL = resolveApiUrl();
 
 const ACCESS_KEY = "softmoney_access_token";
 const REFRESH_KEY = "softmoney_refresh_token";
@@ -56,7 +74,15 @@ export function clearTokens() {
 
 function formatErrorDetails(details: unknown, status: number): string {
   if (!details) return `Error del servidor (${status}).`;
-  if (typeof details === "string") return details;
+  if (typeof details === "string") {
+    if (
+      details.trim().startsWith("<!DOCTYPE") ||
+      details.trim().startsWith("<html")
+    ) {
+      return `Ruta no encontrada en el servidor (${status}). Verifica la URL de la API (${resolveApiUrl()}).`;
+    }
+    return details;
+  }
   if (Array.isArray(details) && details.length > 0) {
     return String(details[0]);
   }
@@ -84,7 +110,8 @@ async function refreshAccessToken(): Promise<string | null> {
   if (!refreshPromise) {
     refreshPromise = (async () => {
       try {
-        const response = await fetch(`${API_URL}/auth/refresh/`, {
+        const baseUrl = resolveApiUrl();
+        const response = await fetch(`${baseUrl}/auth/refresh/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ refresh }),
@@ -112,9 +139,13 @@ export async function apiRequest<T>(
   options: ApiOptions = {},
 ): Promise<T> {
   const { body, skipAuth = false, headers: customHeaders, ...rest } = options;
+  const baseUrl = resolveApiUrl();
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
   const normalizedPath = path.startsWith("http")
     ? path
-    : `${API_URL}${path.startsWith("/") ? path : `/${path}`}`;
+    : baseUrl.endsWith("/api") && cleanPath.startsWith("/api/")
+      ? `${baseUrl}${cleanPath.slice(4)}`
+      : `${baseUrl}${cleanPath}`;
 
   const makeFetch = async (token: string | null) => {
     const headers = new Headers(customHeaders);
@@ -136,7 +167,7 @@ export async function apiRequest<T>(
     response = await makeFetch(skipAuth ? null : getToken("access"));
   } catch {
     throw new ApiError(
-      "No se pudo conectar con el servidor backend de SoftMoney (http://127.0.0.1:8000).",
+      `No se pudo conectar con el servidor backend de SoftMoney (${baseUrl}).`,
       0,
     );
   }
