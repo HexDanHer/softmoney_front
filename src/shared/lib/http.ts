@@ -13,7 +13,7 @@ export type Page<T> = {
 export const API_PAGE_SIZE = 20;
 
 export const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api"
+  process.env.NEXT_PUBLIC_API_URL ?? "https://softmoney-backend.onrender.com"
 ).replace(/\/$/, "");
 
 const ACCESS_KEY = "softmoney_access_token";

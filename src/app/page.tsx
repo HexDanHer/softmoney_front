@@ -1,151 +1,218 @@
-"use client";
+export type TokenPair = {
+  access: string;
+  refresh: string;
+};
 
-import { useCallback, useEffect, useState } from "react";
-import InventoryApp, {
-  type AccountingSection,
-} from "@/modules/accounting/components/InventoryApp";
-import { LobbyScreen } from "@/modules/hr/components/lobby/lobby-screen";
-import type { SectionId as HrSection } from "@/modules/hr/components/lobby/sidebar";
-import { HrProvider } from "@/modules/hr/lib/hr-context";
-import { useAuth, type AppModule } from "@/shared/auth/auth-context";
-import { AppShell } from "@/shared/components/app-shell";
-import { LoginScreen } from "@/shared/components/login-screen";
+export type Page<T> = {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+};
 
-const VALID_ACCOUNTING_SECTIONS = new Set<AccountingSection>([
-  "overview",
-  "products",
-  "categories",
-  "suppliers",
-  "movements",
-]);
+export const API_PAGE_SIZE = 20;
 
-const VALID_HR_SECTIONS = new Set<HrSection>([
-  "inicio",
-  "historia-laboral",
-  "evaluacion-desempeno",
-  "mapa-conocimiento",
-  "permisos",
-  "incapacidades",
-  "hoja-de-vida",
-  "perfil",
-]);
+const LOCAL_API_URL = "http://127.0.0.1:8000/api";
+const PROD_API_URL = "https://softmoney-backend.onrender.com/api";
 
-function syncUrlState(module: AppModule, vista: string) {
-  if (typeof window === "undefined") return;
-  const url = new URL(window.location.href);
-  url.searchParams.set("modulo", module);
-  url.searchParams.set("vista", vista);
-  window.history.replaceState(null, "", url.toString());
+function resolveApiUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (envUrl) {
+    return envUrl.replace(/\/$/, "");
+  }
+
+  if (typeof window !== "undefined") {
+    const isLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    return isLocalhost ? LOCAL_API_URL : PROD_API_URL;
+  }
+
+  return process.env.NODE_ENV === "production" ? PROD_API_URL : LOCAL_API_URL;
 }
 
-export default function Home() {
-  const { session, isLoading, signIn, register, signOut } = useAuth();
-  const [activeModule, setActiveModule] = useState<AppModule>("accounting");
-  const [accountingSection, setAccountingSection] = useState<AccountingSection>("overview");
-  const [hrSection, setHrSection] = useState<HrSection>("inicio");
-  const [lowStockCount, setLowStockCount] = useState(0);
+export const API_URL = resolveApiUrl();
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const modulo = params.get("modulo");
-    const vista = params.get("vista");
+const ACCESS_KEY = "softmoney_access_token";
+const REFRESH_KEY = "softmoney_refresh_token";
+export const AUTH_EXPIRED_EVENT = "softmoney:auth-expired";
 
-    if (modulo === "hr") {
-      setActiveModule("hr");
-      if (vista && VALID_HR_SECTIONS.has(vista as HrSection)) {
-        setHrSection(vista as HrSection);
+export type ApiOptions = Omit<RequestInit, "body"> & {
+  body?: unknown;
+  skipAuth?: boolean;
+};
+
+export class ApiError extends Error {
+  status: number;
+  details: unknown;
+
+  constructor(message: string, status: number, details?: unknown) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.details = details;
+  }
+}
+
+export function getToken(key: "access" | "refresh"): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(key === "access" ? ACCESS_KEY : REFRESH_KEY);
+}
+
+export function storeTokens(tokens: TokenPair) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(ACCESS_KEY, tokens.access);
+  window.localStorage.setItem(REFRESH_KEY, tokens.refresh);
+}
+
+export function clearTokens() {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(ACCESS_KEY);
+  window.localStorage.removeItem(REFRESH_KEY);
+}
+
+function formatErrorDetails(details: unknown, status: number): string {
+  if (!details) return `Error del servidor (${status}).`;
+  if (typeof details === "string") {
+    if (
+      details.trim().startsWith("<!DOCTYPE") ||
+      details.trim().startsWith("<html")
+    ) {
+      return `Ruta no encontrada en el servidor (${status}). Verifica la URL de la API (${resolveApiUrl()}).`;
+    }
+    return details;
+  }
+  if (Array.isArray(details) && details.length > 0) {
+    return String(details[0]);
+  }
+  if (typeof details === "object") {
+    const record = details as Record<string, unknown>;
+    if (typeof record.detail === "string") return record.detail;
+    for (const [field, value] of Object.entries(record)) {
+      if (Array.isArray(value) && value.length > 0) {
+        return `${field}: ${String(value[0])}`;
       }
-    } else if (modulo === "accounting") {
-      setActiveModule("accounting");
-      if (vista && VALID_ACCOUNTING_SECTIONS.has(vista as AccountingSection)) {
-        setAccountingSection(vista as AccountingSection);
+      if (typeof value === "string") {
+        return `${field}: ${value}`;
       }
     }
-  }, []);
+  }
+  return `No se pudo completar la solicitud (${status}).`;
+}
 
-  const handleSelectModule = useCallback(
-    (nextModule: AppModule) => {
-      setActiveModule(nextModule);
-      syncUrlState(
-        nextModule,
-        nextModule === "accounting" ? accountingSection : hrSection,
-      );
-    },
-    [accountingSection, hrSection],
-  );
+let refreshPromise: Promise<string | null> | null = null;
 
-  const handleSelectAccounting = useCallback((section: AccountingSection) => {
-    setActiveModule("accounting");
-    setAccountingSection(section);
-    syncUrlState("accounting", section);
-  }, []);
+async function refreshAccessToken(): Promise<string | null> {
+  const refresh = getToken("refresh");
+  if (!refresh) return null;
 
-  const handleSelectHr = useCallback((section: HrSection) => {
-    setActiveModule("hr");
-    setHrSection(section);
-    syncUrlState("hr", section);
-  }, []);
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        const baseUrl = resolveApiUrl();
+        const response = await fetch(`${baseUrl}/auth/refresh/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh }),
+        });
+        if (!response.ok) return null;
+        const data = (await response.json()) as { access?: string; refresh?: string };
+        if (!data.access) return null;
+        storeTokens({
+          access: data.access,
+          refresh: data.refresh ?? refresh,
+        });
+        return data.access;
+      } catch {
+        return null;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+  return refreshPromise;
+}
 
-  const handleOpenProfile = useCallback(() => {
-    setActiveModule("hr");
-    setHrSection("perfil");
-    syncUrlState("hr", "perfil");
-  }, []);
+export async function apiRequest<T>(
+  path: string,
+  options: ApiOptions = {},
+): Promise<T> {
+  const { body, skipAuth = false, headers: customHeaders, ...rest } = options;
+  const baseUrl = resolveApiUrl();
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const normalizedPath = path.startsWith("http")
+    ? path
+    : baseUrl.endsWith("/api") && cleanPath.startsWith("/api/")
+      ? `${baseUrl}${cleanPath.slice(4)}`
+      : `${baseUrl}${cleanPath}`;
 
-  if (isLoading) {
-    return (
-      <main className="grid min-h-dvh place-items-center bg-[#f7f9f8] text-sm text-[#788581]">
-        Preparando SoftMoney...
-      </main>
+  const makeFetch = async (token: string | null) => {
+    const headers = new Headers(customHeaders);
+    if (body !== undefined && !headers.has("Content-Type")) {
+      headers.set("Content-Type", "application/json");
+    }
+    if (!skipAuth && token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+    return fetch(normalizedPath, {
+      ...rest,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  };
+
+  let response: Response;
+  try {
+    response = await makeFetch(skipAuth ? null : getToken("access"));
+  } catch {
+    throw new ApiError(
+      `No se pudo conectar con el servidor backend de SoftMoney (${baseUrl}).`,
+      0,
     );
   }
 
-  if (!session) return <LoginScreen onLogin={signIn} onRegister={register} />;
+  if (response.status === 401 && !skipAuth) {
+    const newAccess = await refreshAccessToken();
+    if (newAccess) {
+      response = await makeFetch(newAccess);
+    } else {
+      clearTokens();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+      }
+    }
+  }
 
-  const canAccessModule = session.user.permissions.includes(activeModule);
+  if (response.status === 204) {
+    return undefined as T;
+  }
 
-  return (
-    <HrProvider>
-      <AppShell
-        user={session.user}
-        activeModule={activeModule}
-        accountingSection={accountingSection}
-        hrSection={hrSection}
-        lowStockCount={lowStockCount}
-        onSelectAccounting={handleSelectAccounting}
-        onSelectHr={handleSelectHr}
-        onSelectModule={handleSelectModule}
-        onOpenProfile={handleOpenProfile}
-        onSignOut={signOut}
-      >
-        {canAccessModule && activeModule === "accounting" && (
-          <InventoryApp
-            user={session.user}
-            section={accountingSection}
-            onSelectSection={handleSelectAccounting}
-            onLowStockCountChange={setLowStockCount}
-            embedded
-          />
-        )}
-        {canAccessModule && activeModule === "hr" && (
-          <LobbyScreen
-            userName={session.user.displayName}
-            userRole={session.user.role}
-            onLogout={signOut}
-            activeSection={hrSection}
-            onSelectSection={handleSelectHr}
-            embedded
-          />
-        )}
-        {!canAccessModule && (
-          <section className="mx-auto max-w-xl px-6 py-20 text-center">
-            <h1 className="text-xl font-semibold">Módulo no disponible</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Tu sesión no tiene permiso para acceder a esta sección.
-            </p>
-          </section>
-        )}
-      </AppShell>
-    </HrProvider>
-  );
+  const contentType = response.headers.get("content-type") ?? "";
+  const data = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    throw new ApiError(formatErrorDetails(data, response.status), response.status, data);
+  }
+
+  return data as T;
+}
+
+export async function apiRequestAllPages<T>(path: string): Promise<T[]> {
+  const firstPage = await apiRequest<Page<T> | T[]>(path);
+  if (Array.isArray(firstPage)) return firstPage;
+
+  const results = [...firstPage.results];
+  let next = firstPage.next;
+  while (next) {
+    const nextPage = await apiRequest<Page<T> | T[]>(next);
+    if (Array.isArray(nextPage)) {
+      results.push(...nextPage);
+      break;
+    }
+    results.push(...nextPage.results);
+    next = nextPage.next;
+  }
+  return results;
 }
