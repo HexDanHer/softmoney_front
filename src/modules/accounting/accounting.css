@@ -1,6 +1,6 @@
 .accounting-shell {
   --ink: #172521;
-  --muted: #788581;
+  --muted: #5f6c66;
   --line: #e9eeeb;
   --canvas: #f7f9f8;
   --green: #187a58;
@@ -58,7 +58,7 @@
 .accounting-shell .icon-button.logout { margin-left: auto; border-color: transparent; color: #9eb4ab; background: transparent; }
 .accounting-shell .main-area { min-height: 100vh; margin-left: 252px; }
 .accounting-shell .topbar { height: 67px; display: flex; align-items: center; justify-content: space-between; padding: 0 4.2%; border-bottom: 1px solid var(--line); background: #ffffffd9; }
-.accounting-shell .breadcrumb { display: flex; align-items: center; gap: 10px; color: #9aa5a1; font-size: 11px; }
+.accounting-shell .breadcrumb { display: flex; align-items: center; gap: 10px; color: #5f6c66; font-size: 11px; }
 .accounting-shell .breadcrumb b { color: #c1cac6; font-weight: 400; }
 .accounting-shell .breadcrumb strong { color: #50615b; font-weight: 600; }
 .accounting-shell .topbar-actions { display: flex; align-items: center; gap: 20px; }
@@ -68,7 +68,7 @@
 .accounting-shell .page-content { max-width: 1500px; margin: 0 auto; padding: 38px 4.2% 55px; }
 .accounting-shell .page-heading { margin-bottom: 25px; }
 .accounting-shell .heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.accounting-shell .eyebrow { color: #82928b; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; }
+.accounting-shell .eyebrow { color: #5f6c66; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; }
 .accounting-shell .page-heading h1 { margin: 8px 0 5px; font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 31px); font-weight: 700; letter-spacing: -1.05px; }
 .accounting-shell .page-heading p, .accounting-shell .panel-heading p { margin: 0; color: var(--muted); font-size: 11px; }
 .accounting-shell .wave { display: inline-block; margin-left: 9px; color: #d69a58; font-size: 20px; }
@@ -86,9 +86,9 @@
 .accounting-shell .metric-icon.orange { color: #d0803f; background: #fff3e8; }
 .accounting-shell .metric-icon.green { color: #328764; background: #eaf6ef; }
 .accounting-shell .metric-icon.purple { color: #8871b2; background: #f3effa; }
-.accounting-shell .metric-label { color: #708079; font-size: 10px; }
+.accounting-shell .metric-label { color: #5f6c66; font-size: 10px; }
 .accounting-shell .metric-value { margin-top: 3px; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
-.accounting-shell .metric-note { margin-top: 2px; color: #a0aaa6; font-size: 9px; }
+.accounting-shell .metric-note { margin-top: 2px; color: #5f6c66; font-size: 9px; }
 .accounting-shell .content-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .9fr); gap: 16px; margin-bottom: 17px; align-items: stretch; }
 .accounting-shell .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; box-shadow: 0 3px 12px #20352b04; }
 .accounting-shell .product-panel, .accounting-shell .movement-panel, .accounting-shell .low-stock-panel, .accounting-shell .table-panel { padding: 18px 19px; }
@@ -100,26 +100,26 @@
 .accounting-shell .link-button:hover { color: var(--green-dark); }
 .accounting-shell .table-scroll { width: 100%; overflow-x: auto; }
 .accounting-shell table { width: 100%; border-collapse: collapse; text-align: left; }
-.accounting-shell th { padding: 9px 10px; border-bottom: 1px solid #edf0ee; color: #9aa5a0; font-size: 8px; font-weight: 700; letter-spacing: .75px; white-space: nowrap; }
+.accounting-shell th { padding: 9px 10px; border-bottom: 1px solid #edf0ee; color: #5f6c66; font-size: 8px; font-weight: 700; letter-spacing: .75px; white-space: nowrap; }
 .accounting-shell td { padding: 11px 10px; border-bottom: 1px solid #f0f3f1; color: #67746f; font-size: 10px; white-space: nowrap; }
 .accounting-shell tr:last-child td { border-bottom: 0; }
 .accounting-shell .product-cell { display: flex; align-items: center; gap: 9px; min-width: 130px; }
 .accounting-shell .product-cell > span:last-child strong, .accounting-shell .product-cell > span:last-child small { display: block; }
 .accounting-shell .product-cell strong { color: #35433e; font-size: 10px; font-weight: 600; }
-.accounting-shell .product-cell small { margin-top: 4px; color: #9ca8a3; font-size: 9px; }
+.accounting-shell .product-cell small { margin-top: 4px; color: #5f6c66; font-size: 9px; }
 .accounting-shell .product-thumb, .accounting-shell .category-thumb, .accounting-shell .supplier-thumb { width: 28px; height: 28px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; color: #368363; background: #eaf5ee; font-size: 11px; font-weight: 700; }
 .accounting-shell .category-thumb { color: #8370ad; background: #f2eef9; }
 .accounting-shell .supplier-thumb { color: #b3773e; background: #fff2e4; }
 .accounting-shell .stock-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 20px; font-size: 9px; }
 .accounting-shell .stock-badge i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.accounting-shell .stock-badge.healthy { color: #3a8b68; background: #eef7f1; }
-.accounting-shell .stock-badge.low { color: #bd7740; background: #fff4e9; }
+.accounting-shell .stock-badge.healthy { color: #2b7153; background: #eef7f1; }
+.accounting-shell .stock-badge.low { color: #935620; background: #fff4e9; }
 .accounting-shell .status-pill, .accounting-shell .soft-tag { display: inline-flex; padding: 5px 8px; border-radius: 20px; font-size: 9px; }
-.accounting-shell .status-pill.enabled { color: #3c8767; background: #eef7f1; }
-.accounting-shell .status-pill.disabled { color: #8a9390; background: #f1f3f2; }
+.accounting-shell .status-pill.enabled { color: #2b7153; background: #eef7f1; }
+.accounting-shell .status-pill.disabled { color: #5f6c66; background: #f1f3f2; }
 .accounting-shell .soft-tag { color: #6b7b74; background: #f2f5f3; }
 .accounting-shell .row-actions { display: flex; justify-content: flex-end; gap: 4px; }
-.accounting-shell .row-actions button { width: 25px; height: 25px; border: 1px solid transparent; border-radius: 6px; color: #8a9892; background: transparent; font-size: 15px; }
+.accounting-shell .row-actions button { width: 25px; height: 25px; border: 1px solid transparent; border-radius: 6px; color: #5f6c66; background: transparent; font-size: 15px; }
 .accounting-shell .row-actions button:hover { border-color: var(--line); color: var(--green); background: #f7faf8; }
 .accounting-shell .movement-panel { display: flex; flex-direction: column; }
 .accounting-shell .subtle { width: 28px; height: 28px; color: var(--green); background: #f7fbf8; }
@@ -132,38 +132,38 @@
 .accounting-shell .activity-copy { min-width: 0; flex: 1; }
 .accounting-shell .activity-copy strong, .accounting-shell .activity-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .accounting-shell .activity-copy strong { color: #47564f; font-size: 10px; font-weight: 600; }
-.accounting-shell .activity-copy span { margin-top: 3px; color: #a0aaa6; font-size: 9px; }
+.accounting-shell .activity-copy span { margin-top: 3px; color: #5f6c66; font-size: 9px; }
 .accounting-shell .activity-amount { text-align: right; }
 .accounting-shell .activity-amount strong, .accounting-shell .activity-amount small { display: block; }
 .accounting-shell .activity-amount strong { font-size: 10px; }
-.accounting-shell .activity-amount small { margin-top: 4px; color: #a0aaa6; font-size: 8px; }
-.accounting-shell .text-green { color: #358563; }
+.accounting-shell .activity-amount small { margin-top: 4px; color: #5f6c66; font-size: 8px; }
+.accounting-shell .text-green { color: #2b7153; }
 .accounting-shell .text-orange { color: #c78146; }
 .accounting-shell .movement-link { align-self: flex-start; margin-top: auto; padding-top: 13px; }
 .accounting-shell .empty-state { min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; text-align: center; }
 .accounting-shell .empty-state > span { width: 31px; height: 31px; display: grid; place-items: center; margin-bottom: 7px; border-radius: 9px; color: #6b9b84; background: #edf6f0; font-size: 15px; }
 .accounting-shell .empty-state strong { color: #53625b; font-size: 10px; }
-.accounting-shell .empty-state p { margin: 5px 0 0; color: #9ba6a1; font-size: 9px; }
+.accounting-shell .empty-state p { margin: 5px 0 0; color: #5f6c66; font-size: 9px; }
 .accounting-shell .low-stock-panel { margin-top: 0; }
 .accounting-shell .toolbar { display: flex; align-items: center; gap: 9px; margin: 2px 0 14px; }
 .accounting-shell .search-box { width: min(330px, 48%); height: 35px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; color: #99a59f; background: white; }
 .accounting-shell .search-box > span { font-size: 18px; }
 .accounting-shell .search-box input { width: 100%; border: 0; outline: 0; color: var(--ink); font-size: 10px; }
-.accounting-shell .search-box input::placeholder { color: #a3ada8; }
+.accounting-shell .search-box input::placeholder { color: #5f6c66; }
 .accounting-shell .filter-button { height: 35px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; color: #697771; background: white; font-size: 10px; }
 .accounting-shell .filter-select { height: 35px; max-width: 190px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; outline: none; color: #697771; background: white; font-size: 10px; }
 .accounting-shell .filter-select:focus { border-color: #79b99a; box-shadow: 0 0 0 3px #2c95631a; }
 .accounting-shell .filter-button.selected { border-color: #edd7c3; color: #b5723e; background: #fff7ef; }
 .accounting-shell .filter-button b { font-size: 14px; }
-.accounting-shell .result-count { margin-left: auto; color: #9aa5a0; font-size: 9px; }
+.accounting-shell .result-count { margin-left: auto; color: #5f6c66; font-size: 9px; }
 .accounting-shell .table-empty { padding: 30px; color: var(--muted); text-align: center; font-size: 11px; }
-.accounting-shell .pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; padding-top: 12px; border-top: 1px solid #f0f3f1; color: #899690; font-size: 10px; }
+.accounting-shell .pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; padding-top: 12px; border-top: 1px solid #f0f3f1; color: #5f6c66; font-size: 10px; }
 .accounting-shell .pagination div { display: flex; gap: 7px; }
 .accounting-shell .pagination button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; color: #5d6b65; background: white; font-size: 9px; }
 .accounting-shell .pagination button:disabled { color: #b8c0bc; }
 .accounting-shell .movement-type { display: inline-flex; padding: 5px 8px; border-radius: 20px; font-size: 9px; }
 .accounting-shell .movement-type.incoming { color: #34805f; background: #edf7f0; }
-.accounting-shell .movement-type.outgoing { color: #bd7740; background: #fff4e9; }
+.accounting-shell .movement-type.outgoing { color: #935620; background: #fff4e9; }
 .accounting-shell .sync-indicator { position: fixed; right: 20px; bottom: 17px; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; color: #63726b; background: white; box-shadow: 0 5px 16px #17372b12; font-size: 10px; z-index: 40; }
 
 .accounting-shell .modal-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #13241f77; backdrop-filter: blur(3px); z-index: 60; }
@@ -179,7 +179,7 @@
 .accounting-shell .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .accounting-shell .check-label { display: flex !important; align-items: center; gap: 8px !important; }
 .accounting-shell .check-label input { width: 14px; min-height: auto; accent-color: var(--green); }
-.accounting-shell .form-hint { margin: -4px 0 0; color: #87948e; font-size: 10px; line-height: 1.6; }
+.accounting-shell .form-hint { margin: -4px 0 0; color: #5f6c66; font-size: 10px; line-height: 1.6; }
 .accounting-shell .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; padding-top: 15px; border-top: 1px solid #edf0ee; }
 .accounting-shell .toast { position: fixed; top: 20px; right: 22px; max-width: min(410px, calc(100vw - 30px)); display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #dfece4; border-radius: 9px; color: #426251; background: white; box-shadow: 0 8px 30px #17372b18; font-size: 11px; z-index: 70; animation: toast-in .18s ease-out; }
 .accounting-shell .toast > span { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; color: white; background: #3c9b6e; font-size: 11px; font-weight: 700; }
@@ -204,12 +204,12 @@
 .accounting-shell .auth-panel { display: grid; place-items: center; padding: 45px; }
 .accounting-shell .auth-card { width: min(365px, 100%); }
 .accounting-shell .auth-card h2 { margin: 10px 0 5px; font-family: var(--font-display); font-size: 29px; letter-spacing: -1px; }
-.accounting-shell .muted { margin: 0 0 27px; color: #8c9993; font-size: 11px; line-height: 1.6; }
+.accounting-shell .muted { margin: 0 0 27px; color: #5f6c66; font-size: 11px; line-height: 1.6; }
 .accounting-shell .auth-card .stack-form { gap: 16px; }
-.accounting-shell .auth-switch { margin: 19px 0 0; color: #82908a; text-align: center; font-size: 10px; }
+.accounting-shell .auth-switch { margin: 19px 0 0; color: #5f6c66; text-align: center; font-size: 10px; }
 .accounting-shell .text-button { padding: 0; border: 0; color: var(--green); background: transparent; font-size: inherit; font-weight: 700; }
 .accounting-shell .text-button:hover { color: var(--green-dark); text-decoration: underline; }
-.accounting-shell .auth-security { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 45px; color: #a0aaa5; font-size: 9px; }
+.accounting-shell .auth-security { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 45px; color: #5f6c66; font-size: 9px; }
 .accounting-shell .auth-security span { color: #489573; font-size: 13px; }
 .accounting-shell .auth-mobile-brand { display: none; }
 .accounting-shell .boot-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; color: #788780; background: #f8faf9; font-size: 11px; }

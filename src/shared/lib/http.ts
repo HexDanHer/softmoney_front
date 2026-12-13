@@ -11,6 +11,7 @@ export type Page<T> = {
 };
 
 export const API_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 200;
 
 const LOCAL_API_URL = "http://127.0.0.1:8000/api";
 const PROD_API_URL = "https://softmoney-backend.onrender.com/api";
@@ -34,8 +35,8 @@ function resolveApiUrl(): string {
 
 export const API_URL = resolveApiUrl();
 
-const ACCESS_KEY = "softmoney_access_token";
-const REFRESH_KEY = "softmoney_refresh_token";
+export const ACCESS_KEY = "softmoney_access_token";
+export const REFRESH_KEY = "softmoney_refresh_token";
 export const AUTH_EXPIRED_EVENT = "softmoney:auth-expired";
 
 export type ApiOptions = Omit<RequestInit, "body"> & {
@@ -201,19 +202,19 @@ export async function apiRequest<T>(
 }
 
 export async function apiRequestAllPages<T>(path: string): Promise<T[]> {
-  const firstPage = await apiRequest<Page<T> | T[]>(path);
-  if (Array.isArray(firstPage)) return firstPage;
+  const pagePath = (page: number) =>
+    `${path}${path.includes("?") ? "&" : "?"}page_size=${MAX_PAGE_SIZE}&page=${page}`;
 
-  const results = [...firstPage.results];
-  let next = firstPage.next;
-  while (next) {
-    const nextPage = await apiRequest<Page<T> | T[]>(next);
-    if (Array.isArray(nextPage)) {
-      results.push(...nextPage);
-      break;
-    }
-    results.push(...nextPage.results);
-    next = nextPage.next;
-  }
-  return results;
+  const firstPage = await apiRequest<Page<T> | T[]>(pagePath(1));
+  if (Array.isArray(firstPage)) return firstPage;
+  if (!firstPage.next || firstPage.results.length === 0) return firstPage.results;
+
+  // El tamaño real lo decide el servidor; el resto de páginas se pide en paralelo.
+  const totalPages = Math.ceil(firstPage.count / firstPage.results.length);
+  const otherPages = await Promise.all(
+    Array.from({ length: totalPages - 1 }, (_, index) =>
+      apiRequest<Page<T>>(pagePath(index + 2)),
+    ),
+  );
+  return [firstPage, ...otherPages].flatMap((page) => page.results);
 }

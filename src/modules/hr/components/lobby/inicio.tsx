@@ -19,7 +19,7 @@ export function Inicio({ userName, onNavigate }: { userName: string; onNavigate:
   return (
     <section aria-labelledby="inicio-title" className="flex flex-col gap-6">
       <div className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-sm shadow-primary/30 sm:p-8">
-        <p className="text-sm font-medium text-primary-foreground/80">Bienvenido de nuevo</p>
+        <p className="text-sm font-medium text-primary-foreground">Bienvenido de nuevo</p>
         <h1 id="inicio-title" className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl text-balance">
           Hola, {userName.split(' ')[0]}
         </h1>

@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-13T21:09:26.129Z",
+  "runs": 5,
+  "results": [
+    {
+      "page": "Login",
+      "device": "mobile",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 916,
+      "lcpMs": 2560,
+      "tbtMs": 226,
+      "cls": 0,
+      "speedIndexMs": 916,
+      "transferKB": 249,
+      "failed": [
+        "largest-contentful-paint: 2.7 s",
+        "total-blocking-time: 380 ms",
+        "max-potential-fid: 240 ms",
+        "errors-in-console: Browser errors were logged to the console",
+        "unused-javascript: Est savings of 121 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 230 ms"
+      ]
+    },
+    {
+      "page": "Contabilidad",
+      "device": "mobile",
+      "performance": 85,
+      "accessibility": 96,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 919,
+      "lcpMs": 2789,
+      "tbtMs": 435,
+      "cls": 0.013,
+      "speedIndexMs": 919,
+      "transferKB": 1192,
+      "failed": [
+        "largest-contentful-paint: 3.3 s",
+        "total-blocking-time: 500 ms",
+        "max-potential-fid: 280 ms",
+        "errors-in-console: Browser errors were logged to the console",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "label-content-name-mismatch: Elements with visible text labels do not have matching accessible names.",
+        "unused-javascript: Est savings of 95 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 260 ms"
+      ]
+    },
+    {
+      "page": "Recursos Humanos",
+      "device": "mobile",
+      "performance": 85,
+      "accessibility": 96,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 918,
+      "lcpMs": 2660,
+      "tbtMs": 475,
+      "cls": 0,
+      "speedIndexMs": 918,
+      "transferKB": 1172,
+      "failed": [
+        "largest-contentful-paint: 2.7 s",
+        "total-blocking-time: 480 ms",
+        "max-potential-fid: 210 ms",
+        "errors-in-console: Browser errors were logged to the console",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "label-content-name-mismatch: Elements with visible text labels do not have matching accessible names.",
+        "unused-javascript: Est savings of 96 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 300 ms"
+      ]
+    },
+    {
+      "page": "Login",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 260,
+      "lcpMs": 558,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 298,
+      "transferKB": 249,
+      "failed": [
+        "errors-in-console: Browser errors were logged to the console",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "unused-javascript: Est savings of 121 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 80 ms"
+      ]
+    },
+    {
+      "page": "Contabilidad",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 96,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 259,
+      "lcpMs": 723,
+      "tbtMs": 0,
+      "cls": 0.039,
+      "speedIndexMs": 362,
+      "transferKB": 1192,
+      "failed": [
+        "errors-in-console: Browser errors were logged to the console",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "label-content-name-mismatch: Elements with visible text labels do not have matching accessible names.",
+        "unused-javascript: Est savings of 95 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 80 ms"
+      ]
+    },
+    {
+      "page": "Recursos Humanos",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 96,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcpMs": 261,
+      "lcpMs": 609,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 349,
+      "transferKB": 1172,
+      "failed": [
+        "errors-in-console: Browser errors were logged to the console",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "label-content-name-mismatch: Elements with visible text labels do not have matching accessible names.",
+        "unused-javascript: Est savings of 96 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 80 ms"
+      ]
+    }
+  ]
+}

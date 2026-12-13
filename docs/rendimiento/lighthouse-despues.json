@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-13T21:48:59.241Z",
+  "runs": 5,
+  "results": [
+    {
+      "page": "Login",
+      "device": "mobile",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 767,
+      "lcpMs": 767,
+      "tbtMs": 163,
+      "cls": 0,
+      "speedIndexMs": 767,
+      "transferKB": 136,
+      "failed": [
+        "total-blocking-time: 340 ms",
+        "max-potential-fid: 250 ms",
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 150 ms"
+      ]
+    },
+    {
+      "page": "Contabilidad",
+      "device": "mobile",
+      "performance": 89,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 764,
+      "lcpMs": 2436,
+      "tbtMs": 301,
+      "cls": 0.013,
+      "speedIndexMs": 1230,
+      "transferKB": 169,
+      "failed": [
+        "largest-contentful-paint: 2.8 s",
+        "total-blocking-time: 300 ms",
+        "max-potential-fid: 190 ms",
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 110 ms"
+      ]
+    },
+    {
+      "page": "Recursos Humanos",
+      "device": "mobile",
+      "performance": 82,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 768,
+      "lcpMs": 3451,
+      "tbtMs": 409,
+      "cls": 0,
+      "speedIndexMs": 1231,
+      "transferKB": 260,
+      "failed": [
+        "largest-contentful-paint: 3.5 s",
+        "total-blocking-time: 410 ms",
+        "max-potential-fid: 200 ms",
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Est savings of 110 ms"
+      ]
+    },
+    {
+      "page": "Login",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 216,
+      "lcpMs": 216,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 216,
+      "transferKB": 136,
+      "failed": [
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Render-blocking requests"
+      ]
+    },
+    {
+      "page": "Contabilidad",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 216,
+      "lcpMs": 706,
+      "tbtMs": 14,
+      "cls": 0.039,
+      "speedIndexMs": 527,
+      "transferKB": 169,
+      "failed": [
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Render-blocking requests"
+      ]
+    },
+    {
+      "page": "Recursos Humanos",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 216,
+      "lcpMs": 743,
+      "tbtMs": 4,
+      "cls": 0,
+      "speedIndexMs": 533,
+      "transferKB": 260,
+      "failed": [
+        "unused-javascript: Est savings of 20 KiB",
+        "legacy-javascript-insight: Est savings of 12 KiB",
+        "network-dependency-tree-insight: Network dependency tree",
+        "render-blocking-insight: Render-blocking requests"
+      ]
+    }
+  ]
+}

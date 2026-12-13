@@ -59,7 +59,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.5 0 0);
   --accent: #e9f5ef;
   --accent-foreground: #126648;
   --destructive: oklch(0.577 0.245 27.325);
@@ -89,4 +89,15 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Evita mostrar el login mientras se restaura una sesión guardada. */
+.session-splash {
+  display: none;
+}
+html[data-session] .session-splash {
+  display: grid;
+}
+html[data-session] .session-login {
+  display: none;
 }

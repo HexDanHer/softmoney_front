@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 5173",
     "lint": "eslint src",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -28,8 +29,10 @@
     "@types/react-dom": "^19.1.7",
     "eslint": "^9.30.1",
     "eslint-config-next": "^15.5.0",
+    "lighthouse": "^13.8.0",
     "postcss": "^8.5.33",
-    "typescript": "^5.8.3",
-    "tailwindcss": "^4.3.3"
+    "puppeteer-core": "^26.1.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.8.3"
   }
 }

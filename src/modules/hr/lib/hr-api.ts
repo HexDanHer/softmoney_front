@@ -2,14 +2,29 @@ import type { ReentryDetails } from "@/modules/hr/components/lobby/employee-reen
 import type { ProfileInformation } from "@/modules/hr/components/lobby/my-profile";
 import type { EmployeeHistory } from "@/modules/hr/lib/employee-history";
 import type { Employee, LeaveRequest } from "@/modules/hr/lib/employee-record";
-import { apiRequest } from "@/shared/lib/http";
+import { apiRequest, getToken } from "@/shared/lib/http";
 
 export type EmployeeApiRecord = Employee & {
   isRetired?: boolean;
   history?: EmployeeHistory;
 };
 
+let prefetched: { token: string; request: Promise<EmployeeApiRecord[]> } | null = null;
+
+/** Adelanta la consulta de empleados mientras se valida la sesión guardada. */
+export function prefetchEmployees() {
+  const token = getToken("access");
+  if (!token) return;
+  const request = apiRequest<EmployeeApiRecord[]>("/hr/employees/");
+  request.catch(() => undefined); // El error se gestiona al consumir la respuesta.
+  prefetched = { token, request };
+}
+
 export function fetchEmployees() {
+  const pending = prefetched;
+  prefetched = null;
+  // Se usa una sola vez y solo si pertenece a la misma sesión.
+  if (pending && pending.token === getToken("access")) return pending.request;
   return apiRequest<EmployeeApiRecord[]>("/hr/employees/");
 }
 

@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -87,7 +88,13 @@ function splitRecords(records: EmployeeApiRecord[]) {
   return { active, retired, histories };
 }
 
-export function HrProvider({ children }: { children: ReactNode }) {
+type HrProviderProps = {
+  /** Los datos de RRHH se descargan la primera vez que el módulo se activa. */
+  enabled?: boolean;
+  children: ReactNode;
+};
+
+export function HrProvider({ enabled = true, children }: HrProviderProps) {
   const { session } = useAuth();
   const [activeEmployees, setActiveEmployees] = useState<Employee[]>([]);
   const [retiredEmployees, setRetiredEmployees] = useState<Employee[]>([]);
@@ -95,7 +102,9 @@ export function HrProvider({ children }: { children: ReactNode }) {
   const [profileInformation, setProfileInformationState] = useState<ProfileInformation>(
     initialProfileInformation,
   );
-  const [isLoading, setIsLoading] = useState(false);
+  // Empieza en true para no mostrar "sin registros" antes de la primera carga.
+  const [isLoading, setIsLoading] = useState(true);
+  const loadedSession = useRef<typeof session>(null);
   const [error, setError] = useState<string | null>(null);
 
   const reloadHr = useCallback(async () => {
@@ -127,10 +136,11 @@ export function HrProvider({ children }: { children: ReactNode }) {
   }, [session]);
 
   useEffect(() => {
-    if (session) {
+    if (enabled && session && loadedSession.current !== session) {
+      loadedSession.current = session;
       void reloadHr();
     }
-  }, [session, reloadHr]);
+  }, [enabled, session, reloadHr]);
 
   const setProfileInformation = useCallback(async (info: ProfileInformation) => {
     setError(null);

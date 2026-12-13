@@ -1,19 +1,54 @@
 'use client'
 
 import { useState } from 'react'
+import dynamic from 'next/dynamic'
 import { House } from 'lucide-react'
-import { HistoriaLaboral } from '@/modules/hr/components/lobby/historia-laboral'
+import { hrSectionLoaders } from '@/modules/hr/components/lobby/section-loaders'
 import { Inicio } from '@/modules/hr/components/lobby/inicio'
-import { Navbar } from '@/modules/hr/components/lobby/navbar'
-import { PersonalRetirado } from '@/modules/hr/components/lobby/personal-retirado'
-import { PerformanceEvaluation } from '@/modules/hr/components/lobby/performance-evaluation'
-import { KnowledgeMap } from '@/modules/hr/components/lobby/knowledge-map'
-import { Incapacities } from '@/modules/hr/components/lobby/incapacities'
-import { Permissions } from '@/modules/hr/components/lobby/permissions'
 import { Sidebar, type SectionId } from '@/modules/hr/components/lobby/sidebar'
-import { MyProfile } from '@/modules/hr/components/lobby/my-profile'
 import { Button } from '@/modules/hr/components/ui/button'
 import { useHr } from '@/modules/hr/lib/hr-context'
+
+function SectionLoading() {
+  return (
+    <p role="status" className="rounded-2xl border bg-white p-8 text-center text-sm text-muted-foreground">
+      Cargando sección...
+    </p>
+  )
+}
+
+// Cada sección se descarga solo cuando el usuario la abre.
+const HistoriaLaboral = dynamic(
+  () => hrSectionLoaders['historia-laboral']().then((module) => module.HistoriaLaboral),
+  { loading: SectionLoading },
+)
+const PersonalRetirado = dynamic(
+  () => hrSectionLoaders['hoja-de-vida']().then((module) => module.PersonalRetirado),
+  { loading: SectionLoading },
+)
+const PerformanceEvaluation = dynamic(
+  () => hrSectionLoaders['evaluacion-desempeno']().then((module) => module.PerformanceEvaluation),
+  { loading: SectionLoading },
+)
+const KnowledgeMap = dynamic(
+  () => hrSectionLoaders['mapa-conocimiento']().then((module) => module.KnowledgeMap),
+  { loading: SectionLoading },
+)
+const Incapacities = dynamic(
+  () => hrSectionLoaders['incapacidades']().then((module) => module.Incapacities),
+  { loading: SectionLoading },
+)
+const Permissions = dynamic(
+  () => hrSectionLoaders['permisos']().then((module) => module.Permissions),
+  { loading: SectionLoading },
+)
+const MyProfile = dynamic(
+  () => hrSectionLoaders['perfil']().then((module) => module.MyProfile),
+  { loading: SectionLoading },
+)
+const Navbar = dynamic(
+  () => import('@/modules/hr/components/lobby/navbar').then((module) => module.Navbar),
+)
 
 type LobbyScreenProps = {
   userName: string

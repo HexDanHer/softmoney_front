@@ -47,3 +47,8 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+
+## Rendimiento
+
+Mediciones con Lighthouse antes y después de optimizar, y cómo repetirlas:
+[docs/rendimiento](docs/rendimiento/README.md).

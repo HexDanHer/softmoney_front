@@ -1,23 +1,16 @@
-import Image from 'next/image'
 import { cn } from '@/modules/hr/lib/utils'
 
 export function BrandLogo({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <div
+    <span
       className={cn(
-        'flex shrink-0 items-center justify-center',
+        'grid shrink-0 place-items-center rounded-xl bg-primary text-lg font-extrabold text-primary-foreground',
         className,
       )}
       style={{ width: size, height: size }}
+      aria-hidden="true"
     >
-      <Image
-        src="/images/logo-aguas-de-malambo-oficial.png"
-        alt="Logo de Aguas de Malambo"
-        width={size}
-        height={size}
-        className="h-full w-full object-contain"
-        priority
-      />
-    </div>
+      S
+    </span>
   )
 }

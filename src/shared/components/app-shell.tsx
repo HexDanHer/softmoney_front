@@ -5,14 +5,12 @@ import {
   ArrowLeftRight,
   Boxes,
   BriefcaseBusiness,
-  ChevronDown,
   FolderTree,
   LayoutDashboard,
   LogOut,
   Menu,
   Package,
   Truck,
-  User,
   WalletCards,
   X,
 } from "lucide-react";
@@ -21,16 +19,8 @@ import {
   sections as hrSections,
   type SectionId as HrSection,
 } from "@/modules/hr/components/lobby/sidebar";
-import { Avatar, AvatarFallback } from "@/modules/hr/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/modules/hr/components/ui/dropdown-menu";
+import { UserMenu } from "@/shared/components/user-menu";
+import { getInitials } from "@/shared/lib/initials";
 import type { AppModule, AuthUser } from "@/shared/auth/auth-context";
 
 type AccountingNavItem = {
@@ -60,18 +50,6 @@ type AppShellProps = {
   onSignOut: () => void;
   children: ReactNode;
 };
-
-function getInitials(name: string) {
-  return (
-    name
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0])
-      .join("")
-      .toUpperCase() || "SM"
-  );
-}
 
 export function AppShell({
   user,
@@ -346,7 +324,7 @@ export function AppShell({
               <Menu className="size-5" />
             </button>
 
-            <nav aria-label="Ruta actual" className="flex min-w-0 items-center gap-2 text-xs text-[#788581]">
+            <nav aria-label="Ruta actual" className="flex min-w-0 items-center gap-2 text-xs text-[#5f6c66]">
               <span className="hidden font-medium text-[#187a58] sm:inline">SoftMoney</span>
               <span className="hidden text-[#c1cac6] sm:inline">/</span>
               <span className="truncate">{activeModuleLabel}</span>
@@ -367,7 +345,7 @@ export function AppShell({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     activeModule === "accounting"
                       ? "bg-white text-[#187a58] shadow-xs"
-                      : "text-[#697771] hover:text-[#172521]"
+                      : "text-[#5f6c66] hover:text-[#172521]"
                   }`}
                 >
                   <WalletCards className="size-3.5" aria-hidden="true" />
@@ -381,7 +359,7 @@ export function AppShell({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     activeModule === "hr"
                       ? "bg-white text-[#187a58] shadow-xs"
-                      : "text-[#697771] hover:text-[#172521]"
+                      : "text-[#5f6c66] hover:text-[#172521]"
                   }`}
                 >
                   <BriefcaseBusiness className="size-3.5" aria-hidden="true" />
@@ -395,55 +373,7 @@ export function AppShell({
               Conectado · Django API
             </span>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className="flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 transition-colors hover:bg-[#f7f9f8] focus-visible:ring-2 focus-visible:ring-[#187a58] focus-visible:outline-none"
-                aria-label="Menú de usuario"
-              >
-                <Avatar className="size-8 ring-2 ring-[#187a58]/20">
-                  <AvatarFallback className="bg-[#187a58] text-xs font-semibold text-white">
-                    {getInitials(user.displayName)}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="hidden text-left leading-tight sm:block">
-                  <span className="block max-w-36 truncate text-xs font-semibold text-[#172521]">
-                    {user.displayName}
-                  </span>
-                  <span className="block text-[11px] text-[#788581]">{user.role}</span>
-                </span>
-                <ChevronDown className="hidden size-3.5 text-[#788581] sm:block" aria-hidden="true" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel className="py-2">
-                    <span className="block text-sm font-medium text-foreground">
-                      {user.displayName}
-                    </span>
-                    <span className="block text-xs font-normal text-muted-foreground">
-                      {user.email}
-                    </span>
-                  </DropdownMenuLabel>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem onClick={onOpenProfile} className="py-2">
-                    <User />
-                    Mi Perfil
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem
-                    variant="destructive"
-                    onClick={onSignOut}
-                    className="py-2 font-medium"
-                  >
-                    <LogOut />
-                    Cerrar sesión
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <UserMenu user={user} onOpenProfile={onOpenProfile} onSignOut={onSignOut} />
           </div>
         </header>
 

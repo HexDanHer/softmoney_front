@@ -98,7 +98,7 @@ export function LoginScreen({ onLogin, onRegister }: LoginScreenProps) {
               </div>
             </div>
           </div>
-          <p className="relative text-xs text-white/45">
+          <p className="relative text-xs text-white/65">
             SoftMoney · Plataforma de gestión empresarial
           </p>
         </section>

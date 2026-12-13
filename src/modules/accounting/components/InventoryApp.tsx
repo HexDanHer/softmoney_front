@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -19,6 +20,7 @@ import {
   type Supplier,
 } from "@/modules/accounting/lib/api";
 import type { AuthUser } from "@/shared/auth/auth-context";
+import "@/modules/accounting/accounting.css";
 
 export type AccountingSection = "overview" | "products" | "categories" | "suppliers" | "movements";
 type Section = AccountingSection;
@@ -64,19 +66,25 @@ function getCount<T>(page: Page<T> | T[]) {
   return Array.isArray(page) ? page.length : page.count;
 }
 
+// Los formateadores Intl son costosos de crear: se reutiliza una instancia.
+const currencyFormatter = new Intl.NumberFormat("es", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 2,
+});
+const dateFormatter = new Intl.DateTimeFormat("es", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+const SEARCH_DELAY_MS = 300;
+
 function currency(value: string | number) {
-  return new Intl.NumberFormat("es", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 2,
-  }).format(Number(value));
+  return currencyFormatter.format(Number(value));
 }
 
 function dateLabel(value: string) {
-  return new Intl.DateTimeFormat("es", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(value));
+  return dateFormatter.format(new Date(value));
 }
 
 function errorMessage(error: unknown) {
@@ -125,6 +133,7 @@ export default function InventoryApp({
   const [movementCount, setMovementCount] = useState(0);
   const [lowStockCount, setLowStockCount] = useState(0);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [onlyLowStock, setOnlyLowStock] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -148,31 +157,51 @@ export default function InventoryApp({
     window.setTimeout(() => setNotice(null), 4200);
   }, []);
 
-  const loadData = useCallback(async () => {
+  // Espera a que el usuario deje de escribir antes de consultar la API.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(search), SEARCH_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  // Solo se aplica la respuesta de la última consulta de productos.
+  const productRequestId = useRef(0);
+
+  const loadProducts = useCallback(async () => {
+    const requestId = ++productRequestId.current;
     setLoadingData(true);
     try {
       const productQuery = new URLSearchParams({ page: String(productPage) });
-      if (search) productQuery.set("search", search);
+      if (debouncedSearch) productQuery.set("search", debouncedSearch);
       if (selectedCategory) productQuery.set("category", selectedCategory);
       const productPath = onlyLowStock
         ? `/products/low-stock/?${productQuery}`
         : `/products/?${productQuery}`;
-      const [productPageData, categoryPage, supplierPage, movementPage, lowPage] =
-        await Promise.all([
-          apiRequest<Page<Product> | Product[]>(productPath),
-          apiRequestAllPages<Category>("/categories/"),
-          apiRequest<Page<Supplier> | Supplier[]>("/suppliers/"),
-          apiRequest<Page<StockMovement> | StockMovement[]>("/stock-movements/"),
-          apiRequest<Page<Product> | Product[]>("/products/low-stock/"),
-        ]);
-      const productsList = getResults(productPageData);
-      setProducts(productsList);
+      const productPageData = await apiRequest<Page<Product> | Product[]>(productPath);
+      if (requestId !== productRequestId.current) return;
+      setProducts(getResults(productPageData));
       setProductCount(getCount(productPageData));
       setProductPages(
         Math.max(1, Math.ceil(getCount(productPageData) / API_PAGE_SIZE)),
       );
-      setCategories(categoryPage);
-      setSuppliers(getResults(supplierPage));
+    } catch (error) {
+      if (requestId === productRequestId.current) notify("error", errorMessage(error));
+    } finally {
+      if (requestId === productRequestId.current) setLoadingData(false);
+    }
+  }, [debouncedSearch, notify, onlyLowStock, productPage, selectedCategory]);
+
+  // Datos que no dependen de los filtros: no se repiten al buscar o paginar.
+  const loadCatalog = useCallback(async () => {
+    try {
+      const [categoryList, supplierList, movementPage, lowPage] = await Promise.all([
+        apiRequestAllPages<Category>("/categories/"),
+        apiRequestAllPages<Supplier>("/suppliers/"),
+        apiRequest<Page<StockMovement> | StockMovement[]>("/stock-movements/"),
+        // Solo se necesita el total, así que basta con pedir un registro.
+        apiRequest<Page<Product> | Product[]>("/products/low-stock/?page_size=1"),
+      ]);
+      setCategories(categoryList);
+      setSuppliers(supplierList);
       setMovements(getResults(movementPage));
       setMovementCount(getCount(movementPage));
       const nextLowStockCount = getCount(lowPage);
@@ -180,14 +209,21 @@ export default function InventoryApp({
       onLowStockCountChange?.(nextLowStockCount);
     } catch (error) {
       notify("error", errorMessage(error));
-    } finally {
-      setLoadingData(false);
     }
-  }, [notify, onLowStockCountChange, onlyLowStock, productPage, search, selectedCategory]);
+  }, [notify, onLowStockCountChange]);
+
+  const loadData = useCallback(
+    () => Promise.all([loadProducts(), loadCatalog()]),
+    [loadProducts, loadCatalog],
+  );
 
   useEffect(() => {
-    if (user) void loadData();
-  }, [user, loadData]);
+    void loadProducts();
+  }, [loadProducts]);
+
+  useEffect(() => {
+    void loadCatalog();
+  }, [loadCatalog]);
 
   const visibleValue = useMemo(
     () =>
